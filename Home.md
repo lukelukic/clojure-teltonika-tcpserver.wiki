@@ -1,7 +1,9 @@
 ## Intro
 The project is designed to work with Teltonika vehicle tracking devices using _Codec8_ or _Codec8Extended_.
 
-Teltonika tracking devices are GPS based boxes attached to any kind of vehicle (car, truck, tractor) programmed to read realtime vehicle stats and deliver them to a server using either UDP or TCP protocol. There are additional devices that can be attached to the device (eg. CAN adapter) which broadens the available vehicle readings by further integratin with the vehicle's inner computer.
+Teltonika tracking devices are GPS based boxes attached to any kind of vehicle (car, truck, tractor) programmed to read realtime vehicle stats and deliver them to a server using either UDP or TCP protocol.
+
+There are additional devices that can be attached to the device (eg. CAN adapter) which broadens the available vehicle readings by further integratin with the vehicle's inner computer.
 
 Some of the data being sent to the server are it's current speed, fuel level, rpm etc.. Settings are highly configurable and can be designed using the **_[configurator](https://wiki.teltonika-gps.com/view/FMB120_Configuration)_**.
 
@@ -9,9 +11,15 @@ Each device sends their data as a byte stream encoded by a proprietary codec. Th
 
 More information about mentioned codecs can be found [here](https://wiki.teltonika-gps.com/view/Codec).
 
-## Communication between **Modem ** and **Server**
+## Communication between **Modem** and **Server**
 
-Communication is always _modem initiated_ -. There are two important concepts regarding modem communication with server - **_data acquisition period_** and **_data send period_**. Data acquisition period refers to the number of seconds modem is expected to read vehicle parameters and store them in local memory. Data send period is a number of seconds to exceed before previous readings are to be delivered to the server. Bearing that in mind, when modem initiates communication to the server - it always sends an array of vehicle readings. One vehicle reading is going to be refered as a **_data packet_** - in every sending session, modem is trying to deliver an array of **_data packets_**.
+Communication is always _modem initiated_ -. 
+
+There are two important concepts regarding modem communication with server - **_data acquisition period_** and **_data send period_**.
+
+Data acquisition period refers to the number of seconds modem is expected to read vehicle parameters and store them in local memory. Data send period is a number of seconds to exceed before previous readings are to be delivered to the server. 
+
+Bearing that in mind, when modem initiates communication to the server - it always sends an array of vehicle readings. One vehicle reading is going to be refered as a **_data packet_** - in every sending session, modem is trying to deliver an array of **_data packets_**.
 
 ### Data Packets
 Each data packet represents a vehicle reading captured in a moment defined by acquisition period or en event and consists of:
@@ -42,6 +50,7 @@ _Example_:
 Then, after parsing the IMEI, server is left do decide if the connection should be accepted or refused by responding with either 0 or 1 in a single byte.
 
 Accept - 0x01
+
 Decline - 0x00
 
 After the server's package acceptance, modem sends the rest of the data as an another lot longer byte stream.
